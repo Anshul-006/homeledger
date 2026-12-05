@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — HomeLedger</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="auth-split">
+    <!-- Left Auth Card Pane -->
+    <main class="auth-form-pane">
+      <div class="auth-card-wrap">
+        <div class="auth-top-bar">
+          <a href="index.html" class="brand-lockup">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                <path d="M9 21v-7h6v7"></path>
+              </svg>
+            </span>
+            <div>
+              <div class="brand-title">HomeLedger</div>
+              <div class="brand-subtitle">Smart Home &amp; Budget</div>
+            </div>
+          </a>
+          <a href="index.html" class="btn btn-ghost btn-sm">
+            <i data-lucide="arrow-left"></i>
+            <span>Home</span>
+          </a>
+        </div>
+
+        <div class="auth-card">
+          <h1>Welcome back</h1>
+          <p class="auth-subtitle">Sign in to manage your household inventory and monthly budget.</p>
+
+          <div id="auth-form-error" class="badge badge-danger hidden" style="display:none;width:100%;padding:10px 12px;border-radius:var(--radius-sm);margin-bottom:16px;white-space:normal"></div>
+
+          <form id="login-form" novalidate>
+            <div class="form-group" style="margin-bottom:16px">
+              <label class="form-label" for="login-email">Email address</label>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                class="form-control"
+                placeholder="you@household.com"
+                autocomplete="email"
+                required
+              />
+              <span class="form-error" id="err-login-email"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:22px">
+              <label class="form-label" for="login-password">Password</label>
+              <div class="password-field-wrap">
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  data-toggle-password="login-password"
+                  aria-label="Show password"
+                >
+                  <i data-lucide="eye" style="width:17px;height:17px"></i>
+                </button>
+              </div>
+              <span class="form-error" id="err-login-password"></span>
+            </div>
+
+            <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-lg" style="width:100%">
+              <span>Sign In</span>
+            </button>
+          </form>
+
+          <p style="text-align:center;margin-top:20px;font-size:13.5px;color:var(--text-secondary)">
+            New to HomeLedger?
+            <a href="register.html" style="color:var(--primary);font-weight:600">Create a free household</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Editorial Panel -->
+    <aside class="auth-editorial-pane" aria-label="Product value highlights">
+      <div style="position:relative;z-index:1;font-size:12.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;opacity:0.85">
+        HomeLedger Intelligence
+      </div>
+
+      <div class="auth-editorial-inner">
+        <div class="editorial-stat-card">
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;font-weight:600">
+            Average Household Savings
+          </div>
+          <div class="tabular-nums" style="font-family:var(--font-heading);font-size:36px;font-weight:800;margin:6px 0">
+            ₹3,840 / mo
+          </div>
+          <p style="font-size:14px;opacity:0.9;line-height:1.5">
+            Saved by eliminating duplicate pantry purchases, catching approaching expiries early, and tracking category burn rates.
+          </p>
+        </div>
+
+        <div class="editorial-testimonial">
+          <p style="font-size:15px;line-height:1.65;margin-bottom:14px">
+            “Our three-bedroom flat stopped arguing over grocery bills and stopped throwing out expired milk. Checking the shopping list against our remaining budget before ordering takes ten seconds.”
+          </p>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="user-avatar" style="background:rgba(255,255,255,0.2)">AN</span>
+            <div>
+              <div style="font-weight:700;font-size:13.5px">Ananya &amp; Flatmates</div>
+              <div style="font-size:12px;opacity:0.8">Bengaluru • Shared Household</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative;z-index:1;font-size:12.5px;opacity:0.75">
+        Protected by JWT authentication &amp; strict household isolation.
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="js/pages/auth_page.js"></script>
+</body>
+</html>

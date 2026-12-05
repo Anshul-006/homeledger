@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeLedger — Smart Home Inventory &amp; Budget Manager</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <!-- Sticky Glassmorphism Navbar -->
+  <header class="landing-nav">
+    <div class="landing-container landing-nav-inner">
+      <a href="index.html" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9 21v-7h6v7"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">HomeLedger</div>
+          <div class="brand-subtitle">Smart Home &amp; Budget</div>
+        </div>
+      </a>
+
+      <nav class="landing-nav-links" aria-label="Landing navigation">
+        <a href="#features" class="landing-nav-link">Features</a>
+        <a href="#how-it-works" class="landing-nav-link">How It Works</a>
+        <a href="#live-preview" class="landing-nav-link">Live Preview</a>
+      </nav>
+
+      <div class="landing-nav-cta" id="landing-auth-cta">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Start Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Split Hero Section -->
+    <section class="hero-section">
+      <div class="landing-container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <i data-lucide="shield-check" style="width:15px;height:15px"></i>
+            <span>Closed-Loop Home Inventory &amp; Household Finance</span>
+          </div>
+          <h1 class="hero-title">
+            Stop buying duplicates.<br />
+            Master your <span>home &amp; budget</span> in one ledger.
+          </h1>
+          <p class="hero-subtitle">
+            Track every pantry staple, medicine expiry, and appliance warranty across rooms—while
+            every grocery receipt automatically restocks your inventory and deducts from your monthly budget.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="register.html" class="btn btn-primary btn-lg">
+              <span>Start Free Workspace</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#live-preview" class="btn btn-secondary btn-lg">
+              <i data-lucide="play-circle"></i>
+              <span>Interactive Preview</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <span class="hero-trust-item">
+              <i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--primary)"></i>
+              <span>1-click Demo Household</span>
+            </span>
+            <span class="hero-trust-item">
+              <i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--primary)"></i>
+              <span>Atomic Receipt Sync</span>
+            </span>
+            <span class="hero-trust-item">
+              <i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--primary)"></i>
+              <span>Multi-Member Expense Splits</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Dashboard Mockup Preview -->
+        <div id="live-preview" class="mockup-window" aria-label="Interactive HomeLedger preview">
+          <div class="mockup-topbar">
+            <div class="mockup-dots" aria-hidden="true">
+              <span class="mockup-dot" style="background:#EF4444"></span>
+              <span class="mockup-dot" style="background:#F59E0B"></span>
+              <span class="mockup-dot" style="background:#10B981"></span>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Preview views">
+              <button type="button" class="segmented-btn active" data-preview-tab="stock">Pantry &amp; Budget</button>
+              <button type="button" class="segmented-btn" data-preview-tab="split">Split Ledger</button>
+            </div>
+          </div>
+
+          <div class="mockup-body" id="preview-tab-stock">
+            <div class="mockup-kpi-row">
+              <div class="mockup-mini-card">
+                <div style="font-size:11.5px;color:var(--text-secondary);font-weight:600">Monthly Budget</div>
+                <div class="tabular-nums" style="font-family:var(--font-heading);font-size:21px;font-weight:800;margin:4px 0" id="mock-remaining">
+                  ₹10,801 left
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="mock-progress" style="width:57%"></div>
+                </div>
+                <div class="tabular-nums" style="font-size:11.5px;color:var(--text-muted);margin-top:5px" id="mock-spent-label">
+                  ₹14,199 of ₹25,000 spent
+                </div>
+              </div>
+
+              <div class="mockup-mini-card">
+                <div style="font-size:11.5px;color:var(--text-secondary);font-weight:600">Home Vault Value</div>
+                <div class="tabular-nums" style="font-family:var(--font-heading);font-size:21px;font-weight:800;margin:4px 0">
+                  ₹80,626
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+                  <span class="badge badge-warning">5 Low Stock</span>
+                  <span class="badge badge-danger">2 Expiring</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em">
+              Live Closed-Loop Stock Preview
+            </div>
+
+            <div class="mockup-item-row">
+              <div>
+                <div style="font-weight:600;font-size:13.5px">Amul Taaza Toned Milk</div>
+                <div style="font-size:12px;color:var(--text-secondary)">Kitchen • ₹58 / L • Expires in 2d</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="badge badge-warning tabular-nums" id="mock-milk-badge">1 L (Low)</span>
+                <button type="button" class="btn btn-soft btn-sm" id="mock-restock-btn">+2L Restock</button>
+              </div>
+            </div>
+
+            <div class="mockup-item-row">
+              <div>
+                <div style="font-weight:600;font-size:13.5px">LG 43" 4K Smart TV</div>
+                <div style="font-size:12px;color:var(--text-secondary)">Living Room • Asset ₹32,000</div>
+              </div>
+              <span class="badge badge-warning">Warranty 18d</span>
+            </div>
+
+            <div class="mockup-item-row" style="margin-bottom:0">
+              <div>
+                <div style="font-weight:600;font-size:13.5px">Aashirvaad Whole Wheat Atta</div>
+                <div style="font-size:12px;color:var(--text-secondary)">Kitchen • Min 3 kg</div>
+              </div>
+              <span class="badge badge-danger">2 kg Low</span>
+            </div>
+          </div>
+
+          <div class="mockup-body hidden" id="preview-tab-split" style="display:none">
+            <div class="mockup-mini-card" style="margin-bottom:12px">
+              <div style="font-size:12px;color:var(--text-secondary);font-weight:600">Shared Household Settlement (This Month)</div>
+              <div class="tabular-nums" style="font-family:var(--font-heading);font-size:20px;font-weight:800;margin-top:4px">
+                ₹14,200 Total • ₹7,100 / member
+              </div>
+            </div>
+            <div class="mockup-item-row">
+              <div>
+                <div style="font-weight:600;font-size:13.5px">Anshul Sharma (Owner)</div>
+                <div style="font-size:12px;color:var(--text-secondary)">Paid ₹8,650 across 5 receipts</div>
+              </div>
+              <span class="badge badge-success tabular-nums">+₹1,550 owed</span>
+            </div>
+            <div class="mockup-item-row" style="margin-bottom:0">
+              <div>
+                <div style="font-weight:600;font-size:13.5px">Rohan Verma (Roommate)</div>
+                <div style="font-size:12px;color:var(--text-secondary)">Paid ₹5,550 across 3 receipts</div>
+              </div>
+              <span class="badge badge-warning tabular-nums">Owes ₹1,550</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Closed-Loop Flow -->
+    <section id="how-it-works" class="landing-section">
+      <div class="landing-container">
+        <div class="section-header">
+          <div class="section-kicker">How Closed-Loop Tracking Works</div>
+          <h2 class="section-title">One action updates your pantry, budget &amp; alerts</h2>
+          <p class="section-desc">
+            No more disconnected spreadsheets and grocery apps. HomeLedger binds every purchase directly to physical inventory and monthly limits.
+          </p>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-step-num">1</div>
+            <h3>Set Monthly Budget</h3>
+            <p>
+              Define your monthly household cap and split allocations across Groceries, Utilities, Medicines, and Personal Care with 80% early-warning thresholds.
+            </p>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-step-num">2</div>
+            <h3>Log Purchase or Checkout List</h3>
+            <p>
+              Import low-stock items into your Smart Shopping List, check your estimated cart against remaining budget, and tap Checkout &amp; Restock in one atomic step.
+            </p>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-step-num">3</div>
+            <h3>Auto-Update Stock &amp; Alerts</h3>
+            <p>
+              Quantities increment, price history snapshots detect inflation hikes, expiry countdowns refresh, and category spend deducts automatically.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Showcase Grid -->
+    <section id="features" class="landing-section surface">
+      <div class="landing-container">
+        <div class="section-header">
+          <div class="section-kicker">Built for Real Homes</div>
+          <h2 class="section-title">Everything needed to run a calm, organized household</h2>
+          <p class="section-desc">
+            Designed with fintech-grade precision and zero clutter—usable across desktop and mobile while shopping in the aisle.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="scan-barcode"></i></div>
+            <div>
+              <h3>Duplicate Purchase Prevention</h3>
+              <p>
+                Instantly search by item name, brand, or barcode before buying. See exact quantities left per room and never double-buy condiments or detergents again.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="clock-alert"></i></div>
+            <div>
+              <h3>Expiry &amp; Warranty Countdowns</h3>
+              <p>
+                Tailored perishable alert windows for Groceries and Medicines plus 30-day appliance warranty alerts prevent wasted food and missed service claims.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="archive"></i></div>
+            <div>
+              <h3>Receipt &amp; Asset Valuation Vault</h3>
+              <p>
+                Upload item photos, track serial numbers and conditions, and view total valuation across Kitchen, Living Room, Bedrooms, and Utility areas.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="users"></i></div>
+            <div>
+              <h3>Roommate &amp; Family Expense Splitting</h3>
+              <p>
+                Invite family or flatmates to a shared household. Every purchase records who paid so net balances and minimal settlements stay transparent.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div style="font-weight:600;color:var(--text-main)">HomeLedger — Budget Smart Home Inventory Manager</div>
+      <div style="display:flex;gap:16px">
+        <a href="login.html" class="landing-nav-link">Login</a>
+        <a href="register.html" class="landing-nav-link">Create Household</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import { isAuthenticated } from './js/auth.js';
+
+    if (window.lucide) window.lucide.createIcons();
+
+    // Update top CTA if already signed in
+    if (isAuthenticated()) {
+      const cta = document.getElementById('landing-auth-cta');
+      cta.innerHTML = `<a href="dashboard.html" class="btn btn-primary">Open Dashboard</a>`;
+    }
+
+    // Interactive Mockup Tabs
+    const tabBtns = document.querySelectorAll('[data-preview-tab]');
+    const stockPane = document.getElementById('preview-tab-stock');
+    const splitPane = document.getElementById('preview-tab-split');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-preview-tab');
+        if (target === 'stock') {
+          stockPane.style.display = 'block';
+          splitPane.style.display = 'none';
+        } else {
+          stockPane.style.display = 'none';
+          splitPane.style.display = 'block';
+        }
+      });
+    });
+
+    // Interactive Mockup Closed-Loop Restock Demo
+    let milkQty = 1;
+    let spent = 14199;
+    const limit = 25000;
+    const restockBtn = document.getElementById('mock-restock-btn');
+    restockBtn.addEventListener('click', () => {
+      milkQty += 2;
+      spent += 116;
+      const rem = limit - spent;
+      const pct = Math.min(100, Math.round((spent / limit) * 100));
+      document.getElementById('mock-remaining').textContent = `₹${rem.toLocaleString('en-IN')} left`;
+      document.getElementById('mock-spent-label').textContent = `₹${spent.toLocaleString('en-IN')} of ₹25,000 spent`;
+      document.getElementById('mock-progress').style.width = `${pct}%`;
+
+      const badge = document.getElementById('mock-milk-badge');
+      badge.textContent = `${milkQty} L (In Stock)`;
+      badge.className = 'badge badge-success tabular-nums';
+    });
+  </script>
+</body>
+</html>
